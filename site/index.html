@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SO-100, the robot arm you print, as code</title>
+<meta name="description" content="The SO-100 robot arm as parametric CAD code. Pick a spot on the table and the 3D arm works out its joint angles and moves a block there.">
+<meta property="og:title" content="SO-100, the robot arm you print, as code">
+<meta property="og:description" content="The SO-100 robot arm as parametric CAD code. Pick a spot on the table and the 3D arm works out its joint angles and moves a block there.">
+<meta property="og:image" content="https://cadbuildr--so-arm100.cadbuildr.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9c1f0">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/landmark.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<a class="skip" href="#record">Skip the 3D tour</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" tabindex="0" role="img" aria-label="3D model of the SO-100 robot arm. Drag to turn it."></canvas>
+<div id="marks" aria-hidden="true"></div>
+<p class="wait" role="status">Loading the arm</p>
+<header class="bar"><a href="https://hub.cadbuildr.com/projects/cadbuildr/so-arm100">CADbuildr</a><a href="#explore">Give it a job</a></header>
+
+<main>
+<div class="story">
+  <section class="first" data-view='{"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables"],"az":-28,"el":14,"at":[11,0,14],"span":36,"wide":54,"ground":0.3,"sky":["#e4ecfb","#a9c1f0"],"ink":["#16234a"]}'>
+    <div class="say">
+      <h1>SO-100</h1>
+      <p>A robot arm that you print and build yourself. Here it is written as Python code. Scroll to look inside. Drag to turn it.</p>
+    </div>
+  </section>
+  <section data-view='{"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables"],"slip":1,"pose":{"pan":0,"lift":-35,"elbow":35,"wrist":60,"roll":0,"grip":20},"az":24,"el":14,"at":[37,0,19],"span":104,"wide":92,"ground":0.2,"sky":["#e3f3ee","#a5d8c8"],"ink":["#0d2f27"]}'>
+    <div class="say">
+      <h2>One servo, six times</h2>
+      <p>Every joint is the same small servo motor. Small screws hold it in the plastic, and more screws hold the next link on the discs it turns.</p>
+      <p>The screws are blue. Each one stands in line with its hole.</p>
+      <dl class="facts"><div><dt>screws in this arm</dt><dd class="fig">107</dd></div><div><dt>cables, all in one chain</dt><dd class="fig">6</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables"],"slip":1,"pose":{"pan":0,"lift":-35,"elbow":35,"wrist":60,"roll":0,"grip":20},"az":38,"el":30,"at":[5,0,4.5],"span":19,"wide":30,"ground":0.2,"sky":["#e3f3ee","#a5d8c8"],"ink":["#0d2f27"]}'>
+    <div class="say">
+      <h2>A bearing under the shoulder</h2>
+      <p>The first servo turns the whole arm. Its shoulder also stands on a small bearing at the front of the base, so the weight does not hang on the servo alone.</p>
+      <p>The bearing is a disc that comes with one of the servos. A printed cap and two screws hold it in.</p>
+      <dl class="facts"><div><dt>screws in the cap</dt><dd class="fig">2</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["p_lower","h_lower","p_wrist","h_wrist"],"pose":{"lift":-25,"elbow":20,"wrist":20},"az":38,"el":26,"at":[15.5,0,23],"span":19,"wide":33,"ground":0,"sky":["#fff0dd","#ffd19a"],"ink":["#3a2207"]}'>
+    <div class="say">
+      <h2>One number for nine parts</h2>
+      <p>The servo has to be a tight fit: 0.035 mm of room on each side. On some printers that is too tight to push it in.</p>
+      <p>Change that number once, and the pocket follows in all nine parts that hold a servo.</p>
+      <dl class="facts"><div><dt>mm of room per side</dt><dd class="fig">0.035</dd></div><div><dt>parts that follow</dt><dd class="fig">9</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables","long"],"pose":{"lift":-30,"elbow":30,"wrist":30},"az":-58,"el":16,"at":[12,12,17],"span":46,"wide":78,"ground":0.3,"sky":["#e6e3fb","#b3abf2"],"ink":["#1c1647"]}'>
+    <div class="say">
+      <h2>Longer, in one line</h2>
+      <p>The violet arm has an upper arm 40 mm longer and a lower arm 30 mm longer. Ask for the lengths, and the code draws both links again. The forks, the screw holes and the clips keep their shape, and the cables follow.</p>
+      <p>A longer arm lifts less. Two of its cables have to be made to length.</p>
+      <dl class="facts"><div><dt>more upper arm</dt><dd class="fig">40 mm</dd></div><div><dt>more lower arm</dt><dd class="fig">30 mm</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables","leader"],"az":-48,"el":20,"at":[10,12,13],"span":42,"wide":72,"ground":0.3,"sky":["#fdf3cf","#f7dc80"],"ink":["#33290a"]}'>
+    <div class="say">
+      <h2>Its other half</h2>
+      <p>The green arm is the leader. A person moves it by the handle and the trigger, and the orange one repeats the movement.</p>
+      <p>The two share nine of their printed parts. Only the hand is different.</p>
+    </div>
+  </section>
+  <section id="explore" class="play" data-view='{"free":true,"show":["p_base","p_shoulder","p_upper","p_lower","p_wrist","p_roll","p_tip","h_base","h_shoulder","h_upper","h_lower","h_wrist","h_roll","h_tip","cables","block"],"az":-64,"el":36,"at":[8,5,8],"span":42,"wide":66,"ground":0.35,"sky":["#e4ecfb","#a9c1f0"],"ink":["#16234a"]}'>
+    <div class="sheet">
+      <h2>Give it a job</h2>
+      <p class="hint">Pick a spot on the table. The arm works out its angles and takes the block there.</p>
+      <svg id="pad" viewBox="-112 -100 224 136" role="img" aria-label="Table from above. The arm stands at the bottom."><path id="zone"/><rect class="foot" x="-14" y="-8" width="28" height="40" rx="5"/><circle class="home" r="4"/><rect id="was" x="-6" y="-6" width="12" height="12" rx="2"/><rect id="dot" x="-6" y="-6" width="12" height="12" rx="2"/></svg>
+      <div class="aim">
+        <div class="slide"><div><label for="dir">Direction</label><output id="dir-out" for="dir"></output></div><input id="dir" type="range" min="-90" max="90" step="1"></div>
+        <div class="slide"><div><label for="dist">Distance</label><output id="dist-out" for="dist"></output></div><input id="dist" type="range" min="13" max="23.5" step=".5"></div>
+      </div>
+      <div class="go"><button id="go">Move the block</button><p id="said" role="status"></p></div>
+      <label class="check"><input id="wires" type="checkbox" checked> Cables <span>hidden while the arm moves</span></label>
+      <pre class="line"><code>Follower(Pose(<span id="pose"></span>))</code></pre>
+      <div class="btns"><button data-zoom="1.4" aria-label="Zoom in">Closer</button><button data-zoom=".72" aria-label="Zoom out">Further</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper" id="record">
+  <section class="wrap two">
+    <div><h2>What to print</h2>
+      <p class="lead">Twelve parts for the follower, thirteen for the leader.</p>
+      <h3 style="margin-top:2.4rem">Before you print</h3>
+      <ul class="list"><li>These parts have not been printed yet.</li><li>Curved faces are made of short flat steps, 16 for a quarter of a circle.</li></ul></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Printed parts"><table>
+      <thead><tr><th>Printed part</th><th class="n">Follower</th><th class="n">Leader</th></tr></thead>
+      <tbody>
+        <tr><th>Base<code>Base()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Cap of the bearing in the base<code>BearingCap()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Base motor holder<code>BaseMotorHolder()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Shoulder<code>ShoulderBracket()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Motor holder, for the shoulder and the wrist<code>MotorHolder()</code></th><td class="n">2</td><td class="n">2</td></tr>
+        <tr><th>Upper arm<code>UpperArm()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Lower arm<code>LowerArm()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Wrist<code>Wrist()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Plate for the control board<code>WavesharePlate()</code></th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Hand with fixed finger<code>FollowerHand()</code></th><td class="n">1</td><td class="n">–</td></tr>
+        <tr><th>Moving jaw<code>MovingJaw()</code></th><td class="n">1</td><td class="n">–</td></tr>
+        <tr><th>Hand of the leader<code>LeaderHand()</code></th><td class="n">–</td><td class="n">1</td></tr>
+        <tr><th>Handle<code>Handle()</code></th><td class="n">–</td><td class="n">1</td></tr>
+        <tr><th>Trigger<code>Trigger()</code></th><td class="n">–</td><td class="n">1</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>What to buy</h2>
+      <p class="lead">For one arm of each kind, besides the prints. The <a href="https://github.com/TheRobotStudio/SO-ARM100">original project</a> has the shops, the assembly guide and the software.</p>
+      <h3 style="margin-top:2.4rem">What this is not</h3>
+      <ul class="list"><li>The original names no screw sizes. They were chosen here.</li><li>Four screws at the wrist go only 1.3 mm into their thread. M3 x 7 is better there, if you can get it.</li><li>For the leader, the <a href="https://huggingface.co/docs/lerobot/so100">assembly guide</a> has you take the gears out of the servos. The model shows closed servos.</li><li>Every screw and cable is in the 3D model. The power supply and the clamps are not, and the power and USB cables stop after a short piece.</li><li>The original does not say where the cables run. Their way was chosen here.</li><li>The block, the way the arm moves and its speed belong to this page. They do not simulate load or the real controller.</li></ul></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Parts to buy"><table>
+      <thead><tr><th>Part</th><th class="n">Follower</th><th class="n">Leader</th></tr></thead>
+      <tbody>
+        <tr><th>Feetech STS3215 servo, gear 1:345, with its horns, case screws and cable</th><td class="n">6</td><td class="n">6</td></tr>
+        <tr><th>Waveshare Bus Servo Adapter (A)</th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Screw M3 x 6, for the horns and one cable</th><td class="n">51</td><td class="n">47</td></tr>
+        <tr><th>Screw M2 x 6, self-tapping, for the plastic</th><td class="n">28</td><td class="n">29</td></tr>
+        <tr><th>Hex spacer M2.5 x 6, for the board</th><td class="n">4</td><td class="n">4</td></tr>
+        <tr><th>Screw M2.5 x 4, for the board</th><td class="n">4</td><td class="n">4</td></tr>
+        <tr><th>Power supply for the servos, 5.5 x 2.1 mm elbow plug</th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>USB-C cable</th><td class="n">1</td><td class="n">1</td></tr>
+        <tr><th>Table clamp</th><td class="n">2</td><td class="n">2</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>It is all code</h2>
+      <p class="lead">A pose is six angles. An angle outside the range of its joint is refused. The room around the servos is one argument.</p></div>
+    <div>
+<pre style="margin-top:0" tabindex="0"><code><b>from</b> cadbuildr.foundation <b>import</b> show
+<b>from</b> so_arm100 <b>import</b> Follower, Leader, Pose, UpperArm
+
+show(Follower())
+show(Follower(Pose(lift=-25, elbow=20, wrist=65, grip=35)))
+show(Leader(Pose(pan=30)))
+
+<i># a looser fit for the servo, in mm per side</i>
+show(UpperArm(clearance=0.1))
+show(Follower(clearance=0.1))
+
+<i># longer links, in mm</i>
+show(Follower(longer_upper=40, longer_lower=30))
+
+<i># without the cables</i>
+show(Follower(cables=False))</code></pre></div>
+  </section>
+
+  <div class="end"><section class="wrap">
+    <h2>Designed by RobotStudio and Hugging Face</h2>
+    <p class="lead">The SO-100 is the work of RobotStudio in collaboration with Hugging Face, who share <a href="https://github.com/TheRobotStudio/SO-ARM100">the original files</a> under the Apache 2.0 licence. This is an independent remake of its parts, under the same licence.</p>
+    <p style="margin-top:1rem">The SO-100 is the first arm of the family. Its successor, the <a href="https://cadbuildr--so-arm101.cadbuildr.io/">SO-101</a>, is here as code too.</p>
+    <div class="btns"><a class="btn main" href="https://hub.cadbuildr.com/projects/cadbuildr/so-arm100">Open on CADbuildr Hub</a><a class="btn" href="https://github.com/cadbuildr/so-arm100-cad">Code on GitHub</a><a class="btn" href="#explore">Back to the arm</a></div>
+    <footer class="foot"><span>Built with CADbuildr. Not made or endorsed by the authors of the SO-100.</span><a href="https://cadbuildr.com">cadbuildr.com</a></footer>
+  </section></div>
+</div>
+</main>
+
+<script id="model" type="application/json">{"layers":{"p_base":{"src":"assets/models/p_base.glb"},"p_shoulder":{"src":"assets/models/p_shoulder.glb"},"p_upper":{"src":"assets/models/p_upper.glb"},"p_lower":{"src":"assets/models/p_lower.glb"},"p_wrist":{"src":"assets/models/p_wrist.glb"},"p_roll":{"src":"assets/models/p_roll.glb"},"p_tip":{"src":"assets/models/p_tip.glb"},"h_base":{"src":"assets/models/h_base.glb"},"h_shoulder":{"src":"assets/models/h_shoulder.glb"},"h_upper":{"src":"assets/models/h_upper.glb"},"h_lower":{"src":"assets/models/h_lower.glb"},"h_wrist":{"src":"assets/models/h_wrist.glb"},"h_roll":{"src":"assets/models/h_roll.glb"},"h_tip":{"src":"assets/models/h_tip.glb"},"cables":{"src":"assets/models/cables.glb"},"leader":{"src":"assets/models/leader.glb"},"long":{"src":"assets/models/long.glb"},"block":{"src":"assets/models/block.glb"}},"materials":{"#f26f21":{"color":"#ff7d2b","roughness":0.55},"#7a6ff0":{"color":"#7a6ff0","roughness":0.55},"#1f9d8a":{"color":"#22a890","roughness":0.55},"#2a2c31":{"color":"#2c2f36","roughness":0.5},"#c5c9cf":{"color":"#c9ced6","roughness":0.4},"#2a54c9":{"color":"#2a54c9","roughness":0.6},"#1f2126":{"color":"#23262c","roughness":0.6},"#e9e6dc":{"color":"#efece2","roughness":0.5}},"ground":{"z":-0.02,"r":46,"color":"#16234a"},"mid":[10,4,10],"reach":70,"shadowReach":48,"sun":[-52,48],"exposure":1.05,"fov":26}</script>
+<script id="arm" type="application/json">{"pan":{"at":[0.0,0.0,4.66],"axis":[-0.0,-0.0,-1.0],"range":[-114.6,114.6]},"lift":{"at":[3.06,-0.01,11.8915],"axis":[-0.0,1.0,-0.0],"range":[-100.0,97.4]},"elbow":{"at":[5.8515,-0.01,23.1485],"axis":[-0.0,1.0,-0.0],"range":[-90.0,90.0]},"wrist":{"at":[19.333,-0.02,23.6685],"axis":[0.0,1.0,-0.0],"range":[-110.5,101.5]},"roll":{"at":[23.623,-0.026,23.6685],"axis":[-1.0,0.0,0.0],"range":[-180.0,180.0]},"grip":{"at":[27.7805,0.014,25.68],"axis":[-0.0,-1.0,0.0],"range":[-11.0,114.0]},"apart":{"pose":{"pan":0,"lift":-35,"elbow":35,"wrist":60,"roll":0,"grip":20},"links":[[0.0,0.0,0.0],[11.0,0.0,0.0],[11.0,0.0,14.6],[20.0107,0.0,20.9093],[34.6107,0.0,20.9093],[38.3107,-4.6,14.5008],[47.837,-4.6,20.0008]],"row":[-6.0,-14.0]},"cables":[{"r":0.13,"free":7.418,"a":{"link":0,"way":[[-8.9515,1.36,6.44]],"out":[-1.0,0.0,-0.0],"at":[-8.0515,1.36,6.44],"z":[-1.0,0.0,-0.0],"x":[-0.0,-0.0,1.0],"deep":0.9,"lead":0.0},"b":{"link":0,"way":[[-1.39,-0.5025,2.62],[-1.5572,-0.5322,2.4777],[-1.6035,-0.5376,2.4427],[-1.6537,-0.5384,2.4133],[-3.0361,-0.4963,1.7052],[-3.1348,-0.4946,1.6696],[-3.2394,-0.4953,1.6598],[-3.343,-0.4983,1.6766],[-3.4389,-0.5035,1.7189],[-4.909,-0.6037,2.6043],[-5.0055,-0.6078,2.6468],[-5.1096,-0.6077,2.6639],[-6.2986,-0.5818,2.707],[-6.3801,-0.5775,2.7023],[-6.4589,-0.5684,2.6823],[-8.3115,-0.29,2.02]],"out":[-0.0,-0.0,-1.0],"at":[-1.39,-0.5025,3.52],"z":[-0.0,-0.0,-1.0],"x":[-0.0,1.0,0.0],"deep":0.9,"lead":7.582}},{"r":0.13,"free":9.844,"a":{"link":0,"way":[[-1.39,0.5025,2.62],[-1.6485,0.7727,2.5538],[-1.7013,0.8404,2.5351],[-1.7383,0.9161,2.5103],[-1.758,0.9963,2.4806],[-1.778,1.1499,2.4205],[-1.787,1.2372,2.3968],[-1.7917,1.3278,2.3924],[-1.7918,1.4174,2.4074],[-1.7875,1.5016,2.4411],[-1.7746,1.66,2.5251],[-1.7752,1.7326,2.57],[-1.7895,1.7978,2.6234],[-1.8166,1.8526,2.683],[-1.8555,1.8948,2.7462],[-2.1406,2.1218,3.1594],[-2.1818,2.1682,3.236],[-2.2016,2.2242,3.3147],[-2.1988,2.2866,3.3909],[-2.1738,2.3518,3.4605],[-1.6815,3.25,4.35]],"out":[-0.0,-0.0,-1.0],"at":[-1.39,0.5025,3.52],"z":[-0.0,-0.0,-1.0],"x":[-0.0,1.0,0.0],"deep":0.9,"lead":3.996},"b":{"link":1,"way":[[2.5575,2.03,10.5015],[2.4681,2.291,10.6028],[2.4286,2.3819,10.6285],[2.3744,2.4686,10.6341],[2.3086,2.5456,10.6191],[2.2355,2.6084,10.5846],[1.9,2.85,10.39]],"out":[-0.0,1.0,-0.0],"at":[2.5575,1.13,10.5015],"z":[-0.0,1.0,-0.0],"x":[-1.0,0.0,0.0],"deep":0.9,"lead":1.16}},{"r":0.13,"free":6.389,"a":{"link":1,"way":[[3.5625,2.03,10.5015],[3.46,2.38,10.46]],"out":[-0.0,1.0,-0.0],"at":[3.5625,1.13,10.5015],"z":[-0.0,1.0,-0.0],"x":[-1.0,0.0,0.0],"deep":0.9,"lead":0.367},"b":{"link":2,"way":[[4.4615,2.03,22.646],[4.4798,2.0201,21.9185],[4.4799,2.02,21.91],[4.4799,2.0198,21.9015],[4.47,2.0,21.1708],[4.47,2.0,21.17],[4.47,2.0,21.1692],[4.45,1.95,19.1912],[4.45,1.95,19.19],[4.45,1.95,19.1888],[4.4307,1.8728,16.6433],[4.4302,1.8802,16.552],[4.43,1.9076,16.4645],[4.43,2.6073,14.8718],[4.4306,2.6458,14.8035],[4.4326,2.6968,14.744],[4.4357,2.7585,14.6958],[4.4399,2.8284,14.6606],[4.44,2.83,14.66]],"out":[-0.0,1.0,-0.0],"at":[4.4615,1.13,22.646],"z":[-0.0,1.0,-0.0],"x":[-0.0,0.0,1.0],"deep":0.9,"lead":8.243}},{"r":0.13,"free":5.014,"a":{"link":2,"way":[[4.4615,2.03,23.651]],"out":[-0.0,1.0,-0.0],"at":[4.4615,1.13,23.651],"z":[-0.0,1.0,-0.0],"x":[-0.0,0.0,1.0],"deep":0.9,"lead":0.0},"b":{"link":3,"way":[[17.943,2.03,23.166],[17.9447,2.0342,23.1746],[17.952,2.0662,23.2509],[17.9457,2.0891,23.3304],[17.926,2.1022,23.41],[17.8446,2.1266,23.6542],[17.8076,2.1333,23.7351],[17.7543,2.1364,23.8066],[17.6871,2.1358,23.8652],[17.6092,2.1314,23.9083],[17.5241,2.1235,23.9339],[16.5517,2.0171,24.1163],[16.488,2.0049,24.1286],[16.4271,1.9824,24.1412],[15.6912,1.6407,24.2989],[15.6463,1.6223,24.3105],[15.601,1.6083,24.3261],[15.065,1.4705,24.5328],[14.9856,1.4571,24.5573],[14.9025,1.4567,24.5711],[14.8193,1.4693,24.5737],[12.8856,1.9141,24.5011],[12.8173,1.928,24.4929],[12.7506,1.9379,24.4735],[11.7707,2.0559,24.1015],[11.7361,2.059,24.0897],[11.7007,2.06,24.0803],[10.1715,2.06,23.7302],[10.0779,2.0698,23.714],[9.9871,2.0987,23.7085],[8.9665,2.54,23.7085]],"out":[-0.0,1.0,-0.0],"at":[17.943,1.13,23.166],"z":[-0.0,1.0,-0.0],"x":[-0.0,0.0,1.0],"deep":0.9,"lead":9.986}},{"r":0.13,"free":12.394,"a":{"link":3,"way":[[17.943,2.03,24.171]],"out":[-0.0,1.0,-0.0],"at":[17.943,1.13,24.171],"z":[-0.0,1.0,-0.0],"x":[-0.0,0.0,1.0],"deep":0.9,"lead":0.0},"b":{"link":4,"way":[[21.583,1.364,23.166],[21.5707,1.335,23.1621],[21.5249,1.2499,23.1427],[21.4657,1.1785,23.1092],[21.3967,1.1248,23.0638],[21.3217,1.092,23.0089],[21.2451,1.0818,22.9478],[21.1712,1.0949,22.8839],[21.1043,1.1306,22.8208],[21.0483,1.1867,22.7623],[21.0063,1.2601,22.7117],[20.9808,1.3466,22.6719],[20.9732,1.4411,22.6451],[20.9839,1.5383,22.6329],[21.263,2.9,22.5685]],"out":[-1.0,0.0,0.0],"at":[22.483,1.364,23.166],"z":[-1.0,0.0,0.0],"x":[-0.0,-0.0,-1.0],"deep":0.9,"lead":2.606}},{"r":0.13,"free":9.669,"a":{"link":4,"way":[[21.583,1.364,24.171],[20.9362,-0.6957,24.4454],[20.9087,-0.7898,24.4701],[20.8877,-0.8765,24.5175],[20.8743,-0.9507,24.5849],[20.8693,-1.0079,24.668],[20.8731,-1.0448,24.7621],[20.8854,-1.059,24.8614],[20.9056,-1.0498,24.96],[20.9322,-1.0177,25.052],[20.9639,-0.9647,25.132],[21.213,-0.5,25.6685]],"out":[-1.0,0.0,0.0],"at":[22.483,1.364,24.171],"z":[-1.0,0.0,0.0],"x":[-0.0,-0.0,-1.0],"deep":0.9,"lead":3.838},"b":{"link":5,"way":[[27.278,-2.026,24.29],[27.2797,-2.0321,24.2799],[27.2872,-2.0928,24.1989],[27.2811,-2.169,24.1321],[27.2618,-2.2559,24.0835],[27.2305,-2.3484,24.0559],[27.189,-2.4409,24.051],[27.1398,-2.5277,24.0692],[27.0859,-2.6038,24.1093],[27.0305,-2.6644,24.169],[26.9771,-2.706,24.2445],[26.9287,-2.726,24.3314],[26.723,-2.766,24.7485]],"out":[-0.0,-1.0,0.0],"at":[27.278,-1.126,24.29],"z":[-0.0,-1.0,0.0],"x":[1.0,-0.0,-0.0],"deep":0.9,"lead":1.493}},{"r":0.2,"free":9.123,"fixed":[[-7.9015,-2.72,3.335],[-7.9015,-2.72,2.535],[-7.9015,-2.72,1.3544],[-7.9402,-2.72,1.0608],[-8.0535,-2.72,0.7872],[-8.2337,-2.72,0.5522],[-8.4687,-2.72,0.372],[-8.7423,-2.72,0.2587],[-9.0358,-2.72,0.22],[-14.4015,-2.72,0.22]],"a":{"link":0,"way":[],"out":[-0.0,-1.0,-0.0],"at":[-7.9015,-1.77,5.135],"z":[-0.0,-1.0,-0.0],"x":[-1.0,0.0,0.0],"deep":1.4,"lead":0,"elbow":[1.8,0.95]},"b":{"link":0,"way":[],"out":[1.0,0.0,0.0],"at":[-14.4015,-2.72,0.22],"z":[1.0,0.0,0.0],"x":[0.0,1.0,0.0],"deep":0.0,"lead":0}},{"r":0.175,"free":13.981,"fixed":[[-7.5145,-3.35,7.395],[-7.5142,-3.487,7.395],[-7.5136,-3.7347,7.3671],[-7.513,-3.9699,7.2848],[-7.5125,-4.1809,7.1522],[-7.5121,-4.3572,6.9759],[-7.5118,-4.4898,6.7649],[-7.5116,-4.5721,6.5297],[-7.5115,-4.6,6.282],[-7.5115,-4.6,1.313],[-7.5494,-4.6,1.0249],[-7.6606,-4.6,0.7565],[-7.8375,-4.6,0.526],[-8.068,-4.6,0.3491],[-8.3364,-4.6,0.2379],[-8.6245,-4.6,0.2],[-14.0115,-4.6,0.2]],"a":{"link":0,"way":[],"out":[-0.0,-1.0,-0.0],"at":[-7.5145,-1.75,7.395],"z":[-0.0,-1.0,-0.0],"x":[-0.0,-0.0,1.0],"deep":1.6,"lead":0},"b":{"link":0,"way":[],"out":[1.0,0.0,0.0],"at":[-14.0115,-4.6,0.2],"z":[1.0,0.0,0.0],"x":[0.0,1.0,0.0],"deep":0.0,"lead":0}}],"grasp":[34.863,-0.0042,24.1285],"point":[1.0,-0.0,-0.0],"block":{"half":1.25,"open":30,"shut":7.3,"hover":7,"near":13,"far":23.5,"wide":90,"still":0},"start":[-38,20,42,18],"rest":{}}</script>
+<script type="module" src="assets/landmark.js"></script>
+<script type="module" src="assets/arm.js"></script>
+</body>
+</html>

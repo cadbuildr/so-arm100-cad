@@ -1,0 +1,25 @@
+find_number,part_number,description,quantity,unit,make,material,notes
+1,SO100-01,Base,2,ea,make,PLA,Base
+2,SO100-02,Bearing cap,2,ea,make,PLA,BearingCap
+3,SO100-03,Base motor holder,2,ea,make,PLA,BaseMotorHolder
+4,SO100-04,Shoulder bracket,2,ea,make,PLA,ShoulderBracket
+5,SO100-05,Motor holder,4,ea,make,PLA,"MotorHolder (one for the shoulder servo, one for the wrist servo)"
+6,SO100-06,Upper arm,2,ea,make,PLA,UpperArm
+7,SO100-07,Lower arm,2,ea,make,PLA,LowerArm
+8,SO100-08,Wrist,2,ea,make,PLA,Wrist
+9,SO100-09,Board plate,2,ea,make,PLA,WavesharePlate (from the so-arm101 package)
+10,SO100-10,Hand with the fixed finger,1,ea,make,PLA,FollowerHand
+11,SO100-11,Moving jaw,1,ea,make,PLA,MovingJaw
+12,SO100-12,"Hand, leader",1,ea,make,PLA,LeaderHand
+13,SO100-13,Handle,1,ea,make,PLA,Handle (from the so-arm101 package)
+14,SO100-14,Trigger,1,ea,make,PLA,Trigger (from the so-arm101 package)
+15,STS3215-C001,"Feetech STS3215 servo, 7.4 V, gear 1:345",12,ea,buy,,"cadbuildr_vendor_feetech.Sts3215, Sts3215Horn and Sts3215IdlerHorn; both horns and the four screws of the case (Sts3215CaseScrew) come with the servo; the idler horn of the roll servo goes into the bearing of the base"
+16,Bus Servo Adapter (A),"Waveshare servo control board, 42 x 33 mm",2,ea,buy,,cadbuildr.vendors.waveshare.BusServoAdapter
+17,,"Hex spacer M2.5 x 6, female-female",8,ea,buy,,cadbuildr.stdlib.fasteners.HexStandoff; pressed into the board plate; size chosen here
+18,,Pan head screw M2.5 x 4,8,ea,buy,steel,cadbuildr.stdlib.fasteners.PanHeadScrew; holds the control board; size chosen here
+19,FEETECH-5264-3P-15CM,"Servo bus cable, 15 cm, 3-pin plugs",12,ea,buy,,"cadbuildr_vendor_feetech.cables.STS3215_CABLE; one comes with each servo; board to servo 1, then servo to servo"
+20,,Power supply for the servos,2,ea,buy,,"5.5 x 2.1 mm elbow plug, or a straight one with an elbow adapter; to suit the servo voltage; the 3D model has the plug and the start of its cable"
+21,,USB-C cable,2,ea,buy,,to the computer; the 3D model has the plug and the start of the cable
+22,,Table clamp,4,ea,buy,,any clamp for the table edge; not in the 3D model
+23,,Screw M3 x 6,98,ea,buy,steel,"cadbuildr_vendor_feetech.Sts3215HornScrew; horns, 9 per servo or 5 where there is one horn, and one that holds a cable in the lower arm; size taken over from the SO-101; look first at what is in the box of your servos"
+24,,"Screw M2 x 6, self-tapping",57,ea,buy,steel,"cadbuildr_vendor_feetech.Sts3215MountScrew; servos in the prints, base motor holder, bearing cap and handle; size taken over from the SO-101; look first at what is in the box of your servos"

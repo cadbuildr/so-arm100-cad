@@ -1,0 +1,15 @@
+id,requirement,value,verification,status
+R01,Every printed part has its expected size and volume,0.3 mm and 3 percent,tests/test_parts.py,checked by test
+R02,Every printed part is a closed solid,no open edge,tests/test_parts.py,checked by test
+R03,What the SO-100 shares with the SO-101 comes from the so-arm101 package through one module,so_arm100/shared.py,tests/test_assembly.py,checked by test
+R04,Pocket clearance can be changed for a printer,clearance argument in mm per side,tests/test_parts.py,checked by test
+R05,Joints stand and turn as in the published robot description,axes within 0.35 mm,tests/test_assembly.py,checked by test
+R06,Each joint stops at the ends of its range,ranges in so_arm100/arm.py,tests/test_assembly.py,checked by test
+R07,The arms do not run into themselves in the tested poses,ends of each range and working poses,tests/test_assembly.py,checked by test
+R08,Bought parts are the parts of their makers' libraries,Feetech servo with horns and screws and Waveshare board,tests/test_assembly.py,checked by test
+R09,Every screw hole has its screw and its head sits on its face,both arms,tests/test_fasteners.py,checked by test
+R10,Every screw has enough thread and room at its end,3 mm in plastic and the full disc of a horn,tests/test_fasteners.py,checked by test
+R11,The bill of materials counts the parts and screws of the model,follower.csv and leader.csv,tests/test_fasteners.py,checked by test
+R12,The bus cables reach over the range of every joint,15 cm of wire between the plugs,tests/test_cables.py,checked by test
+R13,Every cable is plugged in at a port of its kind and runs clear of the parts,rest and three working poses,tests/test_cables.py,checked by test
+R14,The two long links can be made longer and the joints and cables follow,0 to 60 mm each,tests/test_longer.py,checked by test

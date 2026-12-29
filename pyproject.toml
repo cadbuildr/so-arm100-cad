@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "so-arm100"
+version = "0.1.0"
+description = "The SO-100 robot arm, follower and leader, in parametric Python CAD: printed parts, servos and six joints with their real ranges. Independent remake."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "cadbuildr-foundation>=0.4.2,<0.5.0",
+    "cadbuildr-stdlib>=0.6.1,<0.7",
+    "cadbuildr-robotics>=0.1.4,<0.2.0",
+    "cadbuildr-electronics>=0.7.5,<0.8.0",
+    "cadbuildr-vendor-feetech>=0.4.0,<0.5.0",
+    "cadbuildr-vendor-waveshare>=0.2.0,<0.3.0",
+    "so-arm101>=0.2.0,<0.3.0",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "cadbuildr-castiron", "manifold3d", "scipy", "trimesh"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["so_arm100"]
+
+[tool.cadbuildr.hub]
+description = "The SO-100 robot arm, follower and leader: printed parts, servos and six joints you can pose. Independent remake."
+
+[tool.cadbuildr.project]
+template = "hardware-project"
+
+[tool.cadbuildr.project.site]
+dir = "site"
+
+# What the Hub page installs to run the 3D views.
+[tool.cadbuildr.dependencies]
+cadbuildr-foundation = ">=0.4.2,<0.5.0"
+cadbuildr-stdlib = ">=0.6.1"
+cadbuildr-robotics = ">=0.1.4"
+cadbuildr-electronics = ">=0.7.5,<0.8.0"
+cadbuildr-vendor-feetech = ">=0.4.0,<0.5.0"
+cadbuildr-vendor-waveshare = ">=0.2.0,<0.3.0"
+so-arm101 = ">=0.2.0,<0.3.0"
+numpy = ">=2.0"
+
+[tool.pytest.ini_options]
+addopts = "--tb=short"
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 140
+
+# The CADbuildr libraries come from the Hub's package index.
+[[tool.uv.index]]
+name = "cadbuildr-hub"
+url = "https://hub.cadbuildr.com/pypi/cadbuildr/simple"
+
+[tool.uv.sources]
+cadbuildr-stdlib = { index = "cadbuildr-hub" }
+cadbuildr-robotics = { index = "cadbuildr-hub" }
+cadbuildr-electronics = { index = "cadbuildr-hub" }
+cadbuildr-vendor-feetech = { index = "cadbuildr-hub" }
+cadbuildr-vendor-waveshare = { index = "cadbuildr-hub" }
+so-arm101 = { index = "cadbuildr-hub" }

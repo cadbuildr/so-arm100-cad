@@ -1,0 +1,17 @@
+SO-100 robot arm (CADbuildr edition)
+Copyright 2026 CADbuildr
+
+This project is an independent remake, in parametric Python CAD, of the
+parts of the SO-100 robot arm from "Standard Open SO-100 & SO-101 Arms"
+(https://github.com/TheRobotStudio/SO-ARM100), at commit
+141aea7bcac2744d92998e30268c413202a56f96. It is not made, reviewed or endorsed
+by the authors of the original.
+
+The original project is licensed under the Apache License, Version 2.0. It was
+designed by RobotStudio in collaboration with Hugging Face; its CITATION.cff
+names Rob Knight, Pepijn Kooijmans, Remi Cadene, Simon Alibert,
+Michel Aractingi, Dana Aubakirova, Adil Zouitine, Russi Martino, Steven Palma,
+Caroline Pascal and Thomas Wolf as authors.
+
+Changes: every part is drawn again as code. No file of the original project
+is bundled here.

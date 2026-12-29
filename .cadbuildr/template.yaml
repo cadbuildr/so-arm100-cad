@@ -1,0 +1,14 @@
+# Hub page of the project: the hardware-project template.
+models:
+  follower: { title: Follower, file: views/follower.py, description: "The arm that does the work, reaching down" }
+  leader: { title: Leader, file: views/leader.py, description: "The arm you move by hand" }
+  longer: { title: Longer follower, file: views/longer.py, description: "The same arm with longer links, from two arguments" }
+  folded: { title: Folded, file: views/folded.py, description: "The follower folded over its base" }
+  base: { title: Base, file: views/base.py, description: "One printed part, with the pocket of a servo and the bearing" }
+
+guidance: |
+  The SO-100 shares the servo seat, the screws, the cables, the handle, the trigger and the
+  board plate with the SO-101: they come from the so-arm101 package, through
+  so_arm100/shared.py, the only module that imports it. so_arm100/arm.py has the ranges of
+  the joints and the bearing of the base; so_arm100/cables.py has the way of each cable.
+  After a geometry change run the tests.
